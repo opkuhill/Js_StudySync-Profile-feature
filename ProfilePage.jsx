@@ -8,7 +8,8 @@ import { getProfile, updateProfile } from "../../api/profileApi";
 const DEFAULT_PROFILE = {
   name: "Alex Rivera",
   university: "UC Berkeley",
-  year: "Junior",
+  educationLevel: "University",
+  year: "Year 3",
   major: "Computer Science",
   aboutMe: "I love building things and studying with others. Always down for a late-night session before exams.",
   tags: ["#cs", "#algorithms", "#coffee"],

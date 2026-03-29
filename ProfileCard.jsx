@@ -1,13 +1,14 @@
-const YEAR_COLORS = {
-  Freshman: "bg-sky-50 text-sky-700 border-sky-100",
-  Sophomore: "bg-violet-50 text-violet-700 border-violet-100",
-  Junior: "bg-amber-50 text-amber-700 border-amber-100",
-  Senior: "bg-rose-50 text-rose-700 border-rose-100",
+const LEVEL_COLORS = {
+  "Primary School": "bg-sky-50 text-sky-700 border-sky-100",
+  "Middle School":  "bg-violet-50 text-violet-700 border-violet-100",
+  "High School":    "bg-amber-50 text-amber-700 border-amber-100",
+  "University":     "bg-indigo-50 text-indigo-700 border-indigo-100",
+  "Postgrad":       "bg-rose-50 text-rose-700 border-rose-100",
 };
 
 export default function ProfileCard({ profile, onEdit }) {
-  const { name, university, year, major } = profile;
-  const yearStyle = YEAR_COLORS[year] || "bg-stone-100 text-stone-500 border-stone-200";
+  const { name, university, educationLevel, year, major } = profile;
+  const levelStyle = LEVEL_COLORS[educationLevel] || "bg-stone-100 text-stone-500 border-stone-200";
   const initials = name
     .split(" ")
     .map((n) => n[0])
@@ -29,12 +30,18 @@ export default function ProfileCard({ profile, onEdit }) {
           <div className="flex flex-col gap-1">
             <h1 className="text-xl font-bold text-stone-900 tracking-tight leading-tight">{name}</h1>
             <p className="text-sm text-stone-500 font-medium">{university}</p>
-            <div className="flex items-center gap-2 mt-0.5">
-              <span className={`text-xs font-semibold px-2 py-0.5 rounded-md border ${yearStyle}`}>
-                {year}
-              </span>
-              <span className="text-stone-300">·</span>
-              <span className="text-xs text-stone-500 font-medium">{major}</span>
+            <div className="flex items-center gap-2 mt-0.5 flex-wrap">
+              {educationLevel && (
+                <span className={`text-xs font-semibold px-2 py-0.5 rounded-md border ${levelStyle}`}>
+                  {educationLevel}
+                </span>
+              )}
+              {year && (
+                <span className="text-xs font-semibold px-2 py-0.5 rounded-md border bg-stone-50 text-stone-600 border-stone-200">
+                  {year}
+                </span>
+              )}
+              {major && <><span className="text-stone-300">·</span><span className="text-xs text-stone-500 font-medium">{major}</span></>}
             </div>
           </div>
         </div>

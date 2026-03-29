@@ -1,9 +1,15 @@
 import { useState, useEffect } from "react";
 import TagsInput from "./TagsInput";
 
-const YEAR_OPTIONS = ["Freshman", "Sophomore", "Junior", "Senior", "Graduate"];
 const GOAL_OPTIONS = ["exam prep", "coding", "language", "research", "homework", "general"];
-const STYLE_OPTIONS = ["focus", "group", "help", "teach", "co-working"];
+const STYLE_OPTIONS = ["focus", "group", "help", "teach"];
+const EDUCATION_LEVELS = {
+  "Primary School": ["Grade 1", "Grade 2", "Grade 3", "Grade 4", "Grade 5", "Grade 6"],
+  "Middle School":  ["Grade 7", "Grade 8", "Grade 9"],
+  "High School":    ["Grade 10", "Grade 11", "Grade 12"],
+  "University":     ["Year 1", "Year 2", "Year 3", "Year 4"],
+  "Postgrad":       ["Masters Year 1", "Masters Year 2", "PhD Year 1", "PhD Year 2", "PhD Year 3", "PhD Year 4", "PhD Year 5"],
+};
 
 export default function EditProfileModal({ profile, onSave, onClose, saving }) {
   const [form, setForm] = useState({ ...profile });
@@ -68,38 +74,67 @@ export default function EditProfileModal({ profile, onSave, onClose, saving }) {
                   required
                 />
               </Field>
-              <Field label="University">
+              <Field label="School / University Name">
                 <input
                   type="text"
                   value={form.university}
                   onChange={(e) => set("university", e.target.value)}
                   className={inputClass}
-                  placeholder="e.g. UC Berkeley"
+                  placeholder="e.g. Greenwood High, UC Berkeley"
                 />
               </Field>
-              <div className="grid grid-cols-2 gap-3">
-                <Field label="Year">
-                  <select
-                    value={form.year}
-                    onChange={(e) => set("year", e.target.value)}
-                    className={inputClass}
-                  >
-                    <option value="">Select year</option>
-                    {YEAR_OPTIONS.map((y) => (
-                      <option key={y} value={y}>{y}</option>
+
+              {/* Education Level */}
+              <Field label="Education Level">
+                <div className="flex flex-wrap gap-2">
+                  {Object.keys(EDUCATION_LEVELS).map((level) => (
+                    <button
+                      key={level}
+                      type="button"
+                      onClick={() => { set("educationLevel", level); set("year", ""); }}
+                      className={`text-xs font-semibold px-3 py-1.5 rounded-lg border transition-all ${
+                        form.educationLevel === level
+                          ? "bg-indigo-600 text-white border-indigo-600 shadow-sm"
+                          : "bg-white text-stone-600 border-stone-200 hover:border-indigo-300 hover:text-indigo-700"
+                      }`}
+                    >
+                      {level}
+                    </button>
+                  ))}
+                </div>
+              </Field>
+
+              {/* Year — only shown after level is selected */}
+              {form.educationLevel && (
+                <Field label="Year / Grade">
+                  <div className="flex flex-wrap gap-2">
+                    {EDUCATION_LEVELS[form.educationLevel].map((yr) => (
+                      <button
+                        key={yr}
+                        type="button"
+                        onClick={() => set("year", yr)}
+                        className={`text-xs font-semibold px-3 py-1.5 rounded-lg border transition-all ${
+                          form.year === yr
+                            ? "bg-amber-500 text-white border-amber-500 shadow-sm"
+                            : "bg-white text-stone-600 border-stone-200 hover:border-amber-300 hover:text-amber-700"
+                        }`}
+                      >
+                        {yr}
+                      </button>
                     ))}
-                  </select>
+                  </div>
                 </Field>
-                <Field label="Major">
-                  <input
-                    type="text"
-                    value={form.major}
-                    onChange={(e) => set("major", e.target.value)}
-                    className={inputClass}
-                    placeholder="e.g. Computer Science"
-                  />
-                </Field>
-              </div>
+              )}
+
+              <Field label="Major / Subject">
+                <input
+                  type="text"
+                  value={form.major}
+                  onChange={(e) => set("major", e.target.value)}
+                  className={inputClass}
+                  placeholder="e.g. Computer Science, Biology"
+                />
+              </Field>
               <Field label="About Me">
                 <textarea
                   value={form.aboutMe}
@@ -135,16 +170,22 @@ export default function EditProfileModal({ profile, onSave, onClose, saving }) {
                   </select>
                 </Field>
                 <Field label="Session Style">
-                  <select
-                    value={form.sessionStyle}
-                    onChange={(e) => set("sessionStyle", e.target.value)}
-                    className={inputClass}
-                  >
-                    <option value="">Select style</option>
+                  <div className="flex flex-wrap gap-2">
                     {STYLE_OPTIONS.map((s) => (
-                      <option key={s} value={s}>{s}</option>
+                      <button
+                        key={s}
+                        type="button"
+                        onClick={() => set("sessionStyle", s)}
+                        className={`text-xs font-semibold px-3 py-1.5 rounded-lg border transition-all capitalize ${
+                          form.sessionStyle === s
+                            ? "bg-amber-500 text-white border-amber-500 shadow-sm"
+                            : "bg-white text-stone-600 border-stone-200 hover:border-amber-300 hover:text-amber-700"
+                        }`}
+                      >
+                        {s}
+                      </button>
                     ))}
-                  </select>
+                  </div>
                 </Field>
               </div>
             </div>
